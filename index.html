@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Fawzy, engineer</title>
+<meta name="description" content="Mohamed Fawzy is an engineer who builds mobile apps and robots that react to people.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230b4f49'/><circle cx='11' cy='14' r='4' fill='%23f9c6cf'/><circle cx='21' cy='14' r='4' fill='%23f9c6cf'/><path d='M10 22q6 5 12 0' stroke='%23f9c6cf' stroke-width='2.5' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<style>
+:root { --teal: #0b4f49; --deep: #083b37; --skin: #f9c6cf; --yellow: #ffd04a; --ink: #12302d; --mist: #e4f0ee; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 1.125rem/1.55 "Familjen Grotesk", system-ui, sans-serif; color: var(--ink); background: #fff; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+main :focus-visible, footer :focus-visible { outline-color: var(--teal); }
+.wrap { max-width: 72rem; margin: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; list-style: none; }
+
+header { background: var(--teal); color: #fff; padding-block: clamp(2rem, 5vw, 4rem) 2rem; }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
+h1 { font-size: clamp(3.25rem, 9vw, 7rem); line-height: .92; letter-spacing: -.045em; font-weight: 700; }
+.hero p { font-size: 1.35rem; line-height: 1.4; max-width: 28ch; margin-block: 1.5rem; }
+#face { display: block; width: 100%; max-height: 58vh; }
+.moods { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1rem; }
+.moods button { font: inherit; font-size: 1rem; padding: .5rem .9rem; border: 0; border-radius: 99px; background: var(--deep); color: #fff; cursor: pointer; }
+.moods button[aria-pressed=true] { background: var(--yellow); color: var(--ink); }
+#servos { display: grid; grid-template-columns: repeat(10, 1fr); gap: 1rem; list-style: none; padding: 0; margin-top: 2.5rem; font-size: .9rem; line-height: 1.3; }
+#servos b { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+
+section { padding-block: clamp(3rem, 7vw, 5.5rem); display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.5rem 3rem; }
+section + section { border-top: 2px solid var(--mist); }
+h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1; letter-spacing: -.03em; }
+section p, section ul { max-width: 62ch; }
+section p + p, section ul, section .tools { margin-top: 1rem; }
+section ul { padding-left: 1.1rem; }
+.tools { font-weight: 600; }
+footer { background: var(--mist); padding-block: 3rem; }
+footer h2 { margin-bottom: 1.25rem; }
+
+@media (max-width: 48rem) {
+  .hero, section { grid-template-columns: 1fr; }
+  #servos { grid-template-columns: repeat(5, 1fr); gap: 1rem .5rem; font-size: .8rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Mohamed Fawzy</h1>
+        <p>I’m an engineer. I build mobile apps, and robots that react to people.</p>
+        <ul class="links">
+          <li><a href="https://github.com/mohamed-km">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/mohamed-fawzy-452413339/">LinkedIn</a></li>
+          <li><a href="mailto:makmm1972@gmail.com">Email</a></li>
+        </ul>
+      </div>
+      <div>
+        <svg id="face" viewBox="0 0 400 400" role="img" aria-label="Robot face that follows your pointer and changes expression">
+          <defs>
+            <clipPath id="eyeL"><circle cx="135" cy="175" r="38"/></clipPath>
+            <clipPath id="eyeR"><circle cx="265" cy="175" r="38"/></clipPath>
+          </defs>
+          <path d="M165 320h70v80h-70z" fill="#083b37"/>
+          <g id="head">
+            <path d="M36 165h24v70H36zM340 165h24v70h-24z" fill="#ffd04a"/>
+            <rect x="55" y="45" width="290" height="300" rx="105" fill="#f9c6cf"/>
+            <circle cx="135" cy="175" r="38" fill="#fff"/><circle cx="265" cy="175" r="38" fill="#fff"/>
+            <g clip-path="url(#eyeL)"><circle class="pupil" cx="135" cy="175" r="17" fill="#12302d"/><rect id="lidL" x="95" y="57" width="80" height="80" fill="#e79aa8"/></g>
+            <g clip-path="url(#eyeR)"><circle class="pupil" cx="265" cy="175" r="17" fill="#12302d"/><rect id="lidR" x="225" y="57" width="80" height="80" fill="#e79aa8"/></g>
+            <path id="browL" d="M98 118h74" stroke="#12302d" stroke-width="13" stroke-linecap="round"/>
+            <path id="browR" d="M228 118h74" stroke="#12302d" stroke-width="13" stroke-linecap="round"/>
+            <path id="mouth" fill="#8d2f43" stroke="#12302d" stroke-width="8" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <div class="moods" role="group" aria-label="Robot expression"></div>
+      </div>
+    </div>
+    <ul id="servos" aria-label="Servo angles in degrees"></ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Robot head</h2>
+    <div>
+      <p>A phone app that makes a physical robot head copy your face. The phone camera tracks your expression and the robot’s brows, eyes, jaw, lip and neck move with you. The face above uses the same ten servo channels and expression presets.</p>
+      <ul>
+        <li>Sends movements over Wi-Fi to an ESP32, which passes them to an Arduino Uno and ten servos</li>
+        <li>Carries live audio both ways between the phone and the robot</li>
+        <li>Limits every angle to a safe range before it is sent</li>
+      </ul>
+      <p class="tools">Flutter, Dart, ESP32, Arduino</p>
+    </div>
+  </section>
+  <section>
+    <h2>AI assistant</h2>
+    <div>
+      <p>An Android assistant you can type or talk to, in Arabic or English. It answers out loud and can act on the phone for you. This is a team project.</p>
+      <ul>
+        <li>Makes calls, sets alarms, opens apps and plays music, after you confirm</li>
+        <li>Reads incoming WhatsApp notifications and passes them to the assistant</li>
+        <li>Keeps a history of its actions that you can filter</li>
+      </ul>
+      <p class="tools">Flutter, Riverpod, Kotlin, Spring Boot</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <ul class="links">
+      <li><a href="mailto:makmm1972@gmail.com">makmm1972@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/mohamed-fawzy-452413339/">LinkedIn</a></li>
+      <li><a href="https://github.com/mohamed-km">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+// Channels and presets copied from robot_head_app/lib/protocol.dart
+const channels = ['R brow', 'L brow', 'Jaw', 'Eye pan', 'Eye tilt', 'R lid', 'L lid', 'Lip', 'Neck pan', 'Neck tilt'];
+const neutral = [180, 180, 180, 180, 180, 180, 180, 180, 180, 90];
+const presets = {
+  Neutral: neutral,
+  Happy: [190, 190, 195, 180, 180, 190, 190, 220, 180, 90],
+  Surprised: [230, 230, 240, 180, 180, 150, 150, 180, 180, 90],
+  Angry: [130, 130, 190, 180, 180, 190, 190, 165, 180, 90],
+  Sad: [160, 160, 188, 180, 165, 205, 205, 150, 180, 90],
+};
+console.assert(Object.values(presets).every(p => p.length === channels.length), 'preset length');
+
+const $ = s => document.querySelector(s);
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let mood = 'Happy', look = [0, 0], now = [...presets.Happy], frame = 0;
+
+const readouts = channels.map(name => {
+  const li = document.createElement('li'), b = document.createElement('b');
+  li.append(b, name);
+  $('#servos').append(li);
+  return b;
+});
+const buttons = Object.keys(presets).map(name => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = name;
+  b.onclick = () => { mood = name; go(); };
+  $('.moods').append(b);
+  return b;
+});
+
+function target() {
+  const t = [...presets[mood]], [x, y] = look;
+  t[3] += x * 35; t[4] -= y * 22; t[8] += x * 20; t[9] -= y * 12;
+  return t;
+}
+
+function draw() {
+  const [rb, lb, jaw, ex, ey, rl, ll, lip, nx, ny] = now.map((v, i) => v - neutral[i]);
+  const set = (el, t) => el.setAttribute('transform', t);
+  set($('#head'), `translate(${nx * .7} ${-ny * .7}) rotate(${nx * .15} 200 345)`);
+  document.querySelectorAll('.pupil').forEach(p => set(p, `translate(${ex * .5} ${-ey * .6})`));
+  // The robot faces the visitor, so its right side is on the left of the screen.
+  set($('#lidL'), `translate(0 ${5 + rl * 1.1})`);
+  set($('#lidR'), `translate(0 ${5 + ll * 1.1})`);
+  set($('#browL'), `translate(0 ${-rb * .4}) rotate(${-rb * .3} 98 118)`);
+  set($('#browR'), `translate(0 ${-lb * .4}) rotate(${lb * .3} 302 118)`);
+  const y = 270 - lip * .35, mid = 270 + lip * .8;
+  $('#mouth').setAttribute('d', `M145 ${y}Q200 ${mid} 255 ${y}Q200 ${mid + jaw * 1.7} 145 ${y}Z`);
+  readouts.forEach((b, i) => b.textContent = Math.round(now[i]) + '°');
+}
+
+function step() {
+  const t = target();
+  now = now.map((v, i) => still.matches || Math.abs(t[i] - v) < .2 ? t[i] : v + (t[i] - v) * .16);
+  draw();
+  frame = now.some((v, i) => v !== t[i]) ? requestAnimationFrame(step) : 0;
+}
+function go() {
+  buttons.forEach(b => b.setAttribute('aria-pressed', b.textContent === mood));
+  frame ||= requestAnimationFrame(step);
+}
+
+addEventListener('pointermove', e => {
+  const r = $('#face').getBoundingClientRect(), lim = v => Math.max(-1, Math.min(1, v));
+  look = [lim((e.clientX - r.x - r.width / 2) / (innerWidth / 2)), lim((e.clientY - r.y - r.height / 2) / (innerHeight / 2))];
+  go();
+});
+draw();
+go();
+</script>
+</body>
+</html>
